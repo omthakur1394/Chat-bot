@@ -1,4 +1,3 @@
-import os
 import json
 from dotenv import load_dotenv
 
@@ -22,10 +21,7 @@ def get_client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
-limiter = Limiter(
-    key_func=get_client_ip,
-    storage_uri=os.getenv("REDIS_URL", "memory://"),
-)
+limiter = Limiter(key_func=get_client_ip, storage_uri="memory://")
 
 
 @asynccontextmanager
